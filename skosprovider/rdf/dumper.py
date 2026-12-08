@@ -5,6 +5,8 @@ This module dumps skos providers to an RDF graph.
 from collections.abc import Callable
 from collections.abc import Iterable
 from collections.abc import Iterator
+from typing import Any
+from typing import Literal as TypingLiteral
 
 from rdflib import Graph
 from rdflib import Literal
@@ -54,11 +56,31 @@ def rdf_dumper(
     :rtype: :class:`rdflib.graph.Graph`
     """
     graph = rdf_conceptscheme_dumper(provider, extra_data_dumper=extra_data_dumper)
-    for concept_or_collection in provider.get_all():
-        _add_concept_or_collection(
-            graph, provider, concept_or_collection["id"], extra_data_dumper
-        )
+    ids = [concept_or_collection["id"] for concept_or_collection in provider.get_all()]
+    preloaded = _PreloadedProvider(provider, provider.get_by_ids(ids))
+    for id_ in ids:
+        _add_concept_or_collection(graph, preloaded, id_, extra_data_dumper)
     return graph
+
+
+class _PreloadedProvider:
+    """
+    A provider whose :meth:`get_by_id` first looks in concepts and collections
+    loaded beforehand, so the relations of every concept and collection are
+    dumped without loading their targets one by one.
+    """
+
+    def __init__(
+        self, provider: VocabularyProvider, preloaded: Iterable[Concept | Collection]
+    ) -> None:
+        self.provider = provider
+        self.preloaded = {str(c.id): c for c in preloaded}
+
+    def get_by_id(self, id_: str | int) -> Concept | Collection | TypingLiteral[False]:
+        return self.preloaded.get(str(id_)) or self.provider.get_by_id(id_)
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self.provider, name)
 
 
 def rdf_concept_or_collection_dumper(

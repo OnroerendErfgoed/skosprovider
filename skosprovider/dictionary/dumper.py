@@ -35,8 +35,8 @@ def dict_dumper(
     .. versionadded:: 0.2.0
     """
     ret = []
-    for stuff in provider.get_all():
-        concept_or_collection = provider.get_by_id(stuff["id"])
+    ids = [stuff["id"] for stuff in provider.get_all()]
+    for concept_or_collection in provider.get_by_ids(ids):
         with exception_context(
             f"{concept_or_collection.type} {concept_or_collection.id!r}"
         ):

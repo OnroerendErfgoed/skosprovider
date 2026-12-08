@@ -86,6 +86,10 @@ class TestTreesDictionaryProvider:
         assert len(larch["sources"]) == len(lariks.sources)
         assert larch["sources"][0]["citation"] == lariks.sources[0].citation
 
+    def test_get_by_ids(self):
+        result = trees.get_by_ids([3, 404, "1"])
+        assert ["3", "1"] == [str(c.id) for c in result]
+
     def test_concept_has_scheme(self):
         lariks = trees.get_by_id(1)
         assert isinstance(lariks.concept_scheme, ConceptScheme)

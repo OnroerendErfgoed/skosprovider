@@ -12,6 +12,7 @@ Content
    intro
    usage
    rdf
+   sqlalchemy
    development
    api
    changes

@@ -120,3 +120,34 @@ RDF Dumper module
 
 .. automodule:: skosprovider.rdf.dumper
    :members:
+
+SQLAlchemy Provider module
+--------------------------
+
+.. automodule:: skosprovider.sqlalchemy.provider
+   :members:
+   :special-members: __init__
+
+SQLAlchemy Dumper module
+------------------------
+
+.. automodule:: skosprovider.sqlalchemy.dumper
+   :members:
+
+SQLAlchemy Extra data module
+----------------------------
+
+.. automodule:: skosprovider.sqlalchemy.extra_data
+   :members:
+
+SQLAlchemy Models module
+------------------------
+
+.. automodule:: skosprovider.sqlalchemy.models
+   :members:
+
+SQLAlchemy Visitation module
+----------------------------
+
+.. automodule:: skosprovider.sqlalchemy.visitation
+   :members:

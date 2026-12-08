@@ -44,8 +44,8 @@ def csv_dumper(
     if language is None:
         language = provider.metadata.get("default_language", "any")
     rows = []
-    for item in provider.get_all():
-        concept = provider.get_by_id(item["id"])
+    ids = [item["id"] for item in provider.get_all()]
+    for concept in provider.get_by_ids(ids):
         if isinstance(concept, Concept):
             with exception_context(f"concept {concept.id!r}"):
                 rows.append(_row(concept, language, extra_data_dumper))

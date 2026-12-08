@@ -39,7 +39,11 @@ Source = "https://github.com/OnroerendErfgoed/skosprovider"
 Documentation = "https://skosprovider.readthedocs.io/en/latest/"
 
 [project.optional-dependencies]
+sqlalchemy = [
+    "SQLAlchemy>=2.0.35",
+]
 dev = [
+    "skosprovider[sqlalchemy]",
     # Linting and formatting
     "flake8>=7.1.2",
     "flake8-import-order>=0.18.2",
@@ -53,6 +57,10 @@ dev = [
     "sphinx==8.3.0",
     "sphinx_rtd_theme==3.1.0"
 ]
+
+[project.scripts]
+init_skos_db = "skosprovider.sqlalchemy.scripts.init_skos_db:main"
+calc_visitation = "skosprovider.sqlalchemy.scripts.calc_visitation:main"
 
 ##
 # Build tool specific
