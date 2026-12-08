@@ -32,11 +32,13 @@ Other providers
 
 Currently the following other providers exist:
  
-* `Skosprovider_sqlalchemy <http://skosprovider-sqlalchemy.readthedocs.org/en/latest/>`_: 
-  An implementation of the 
-  :class:`VocabularyProvider <skosprovider.provider.VocabularyProvider>` 
+* :mod:`skosprovider.sqlalchemy`:
+  An implementation of the
+  :class:`VocabularyProvider <skosprovider.provider.VocabularyProvider>`
   interface with a `SQLAlchemy <http://www.sqlalchemy.org>`_ backend. This allows
-  using a RDBMS for reading, but also writing, :term:`SKOS` concepts.
+  using a RDBMS for reading, but also writing, :term:`SKOS` concepts. This used
+  to be the separate ``skosprovider_sqlalchemy`` package and is included in this
+  package with the ``sqlalchemy`` extra. See :ref:`sqlalchemy_package`.
 * :mod:`skosprovider.rdf`:
   An implementation of the
   :class:`VocabularyProvider <skosprovider.provider.VocabularyProvider>`

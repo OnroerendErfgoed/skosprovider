@@ -132,11 +132,9 @@ def _(
             "@graph": [to_jsonld(provider.concept_scheme, dump_context)],
             "@context": dump_context.context,
         }
-    for concept_or_collection in all_data:
-        obj = provider.get_by_id(concept_or_collection["id"])
-        if obj is not False:
-            with exception_context(f"{obj.type} {obj.id!r}"):
-                doc["@graph"].append(to_jsonld(obj, dump_context))
+    for obj in provider.get_by_ids([item["id"] for item in all_data]):
+        with exception_context(f"{obj.type} {obj.id!r}"):
+            doc["@graph"].append(to_jsonld(obj, dump_context))
     return doc
 
 

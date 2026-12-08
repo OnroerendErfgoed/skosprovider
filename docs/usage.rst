@@ -23,7 +23,7 @@ knows that each provider has a method to find a concept by an id and what this
 method will return, the client does not need to know where the provider goes
 to find this concept. One provider might look this up in a 
 :class:`CSV file <skosprovider.csv.provider.SimpleCsvProvider>`,
-another one in a :class:`database <skosprovider_sqlalchemy.providers.SQLAlchemyProvider>` 
+another one in a :class:`database <skosprovider.sqlalchemy.provider.SQLAlchemyProvider>` 
 and yet another one through a 
 :class:`webservice <skosprovider_heritagedata.providers.HeritagedataProvider>`.
 In a way, the provider transforms the data from the source format to a common

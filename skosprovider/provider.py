@@ -13,6 +13,7 @@ collections from a single conceptscheme.
 import abc
 import copy
 import logging
+from collections.abc import Iterable
 from operator import methodcaller
 from typing import Literal
 from typing import TypedDict
@@ -202,6 +203,23 @@ class VocabularyProvider:
             :class:`skosprovider.skos.Collection` or `False` if the concept or
             collection is unknown to the provider.
         """
+
+    def get_by_ids(self, ids: Iterable[str | int]) -> list[Concept | Collection]:
+        """Get all information on several concepts and collections at once.
+
+        Unknown ids are skipped. The result follows the order of the ids.
+
+        This implementation calls :meth:`get_by_id` for every id. Providers that
+        can load many concepts and collections at once, eg. with one database
+        query, should override it. The dumpers use it to load a whole provider.
+
+        .. versionadded:: 2.0.0
+
+        :param ids: The ids of the concepts and collections.
+        :rtype: A list of :class:`skosprovider.skos.Concept` and
+            :class:`skosprovider.skos.Collection`.
+        """
+        return [c for c in map(self.get_by_id, ids) if c]
 
     @abc.abstractmethod
     def get_all(self, **kwargs) -> list[SkosRef]:

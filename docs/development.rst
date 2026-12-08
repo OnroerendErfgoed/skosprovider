@@ -24,6 +24,8 @@ coverage.
     # Only run a subset of the tests
     $ pytest tests/test_registry.py
     $ pytest tests/rdf
+    # Run the sqlalchemy tests against another database
+    $ pytest tests/sqlalchemy_ --sqlalchemy_url postgresql://localhost/skos_test
 
 .. _pytest: https://pytest.org
 
@@ -50,7 +52,12 @@ Package                               Loader input                     Dumper ou
 :mod:`skosprovider.csv`               the csv row (a list of strings)  a dict of cells by column index
 :mod:`skosprovider.rdf`               the graph of the object          a graph
 :mod:`skosprovider.jsonld`            the JSON-LD node of the object   a JSON-LD dict
+:mod:`skosprovider.sqlalchemy`        the model of the object          a dict of values by attribute
 ====================================  ===============================  ===============================
+
+:mod:`skosprovider.sqlalchemy.extra_data` stores the extra_data as N-Triples
+in the ``extra_data`` column of the models. Other ways to store it depend on
+the models of your own, see :ref:`sqlalchemy_package`.
 
 :func:`skosprovider.extra_data.ignore` can be used as both a loader and a
 dumper and is the default everywhere. A new format follows the same rule, so
